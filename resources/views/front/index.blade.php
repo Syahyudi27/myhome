@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('title', 'Homi Home Page')
+@section('title', 'Arunika Home Page')
 @section('content')
     <!-- Navigation Bar -->
     <x-nav-home />

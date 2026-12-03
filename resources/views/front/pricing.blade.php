@@ -4,7 +4,7 @@
     <!-- Navigation Bar -->
     <x-nav-home />
 
-    <section class="mt-[130px] w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-12">
+    <section class="mt-[80px] w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-12">
         <div class="flex flex-col text-center mb-8 gap-y-4">
             <h3 class="text-indigo-950 text-5xl">
                 Paket & Harga

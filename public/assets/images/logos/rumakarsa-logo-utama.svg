@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <title>Rumakarsa - Logo Utama</title>
+  <desc>Logo rumah geometris dengan identitas huruf R, menggunakan warna biru profesional dan biru navy.</desc>
+  <g transform="translate(55 82) scale(1.35)">
+<g>
+  <path d="M18 48 L64 12 L110 48" fill="none" stroke="#2054D8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 47 V96 H96 V47" fill="none" stroke="#142044" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M49 96 V66 C49 57 56 50 64 50 C72 50 79 57 79 66 V96" fill="#2054D8"/>
+  <path d="M64 50 V96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M85 29 L85 16 H98 V39" fill="none" stroke="#142044" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+  <text x="265" y="160" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1.5" fill="#142044">RUMA<tspan fill="#2054D8">KARSA</tspan></text>
+  <text x="270" y="207" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="2.4" fill="#142044">TEMUKAN HUNIAN, WUJUDKAN IMPIAN</text>
+</svg>

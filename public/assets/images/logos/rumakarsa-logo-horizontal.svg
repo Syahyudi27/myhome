@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220">
+  <title>Rumakarsa - Logo Horizontal</title>
+  <desc>Versi horizontal logo Rumakarsa dengan ikon rumah di sebelah kiri.</desc>
+  <g transform="translate(35 35) scale(1.45)">
+<g>
+  <path d="M18 48 L64 12 L110 48" fill="none" stroke="#2054D8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 47 V96 H96 V47" fill="none" stroke="#142044" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M49 96 V66 C49 57 56 50 64 50 C72 50 79 57 79 66 V96" fill="#2054D8"/>
+  <path d="M64 50 V96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M85 29 L85 16 H98 V39" fill="none" stroke="#142044" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+  <text x="220" y="125" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="1.2" fill="#142044">RUMA<tspan fill="#2054D8">KARSA</tspan></text>
+</svg>

@@ -1,8 +1,8 @@
 <nav class="relative w-full flex items-center justify-center px-[75px] sm:text-center">
     <div
-        class="fixed top-0 flex items-center justify-between w-full max-w-[1130px] rounded-xl p-4 bg-white mt-[30px] z-30">
-         <a href="{{ route('front.index') }}" class="flex shrink-0 w-15 h-15">
-            <img class="" src="{{ asset('assets/images/logos/hunivora2.svg') }}" alt="logo"
+        class="fixed top-0 flex items-center justify-between w-full max-w-[1130px] rounded-xl p-2 bg-white mt-[30px] z-30">
+         <a href="{{ route('front.index') }}" class="flex shrink-0 w-30">
+            <img class="" src="{{ asset('assets/images/logos/arunika.png') }}" alt="logo"
                 class="h-10 w-auto object-contain">
         </a>
         <ul class="flex items-center gap-[30px]">
