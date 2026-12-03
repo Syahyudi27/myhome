@@ -1,36 +1,52 @@
 <nav class="relative w-full flex items-center justify-center px-[75px] sm:text-center">
     <div
         class="fixed top-0 flex items-center justify-between w-full max-w-[1130px] rounded-xl p-4 bg-white mt-[30px] z-30">
-        <a href="{{ route('front.index') }}" class="flex shrink-0">
-            <img src="{{ asset('assets/images/logos/hunivora-logo.svg') }}" alt="logo"  class="h-10 w-auto object-contain">
+         <a href="{{ route('front.index') }}" class="flex shrink-0 w-15 h-15">
+            <img class="" src="{{ asset('assets/images/logos/hunivora2.svg') }}" alt="logo"
+                class="h-10 w-auto object-contain">
         </a>
         <ul class="flex items-center gap-[30px]">
             <li class="group active">
                 <a href="{{ route('front.index') }}"
-                    class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Home</a>
+                    class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Beranda</a>
             </li>
             <li class="group">
-                <a href="#" class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Browse</a>
+                <a href="{{ route('front.pricing') }}"
+                    class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Paket & Harga</a>
             </li>
             <li class="group">
-                <a href="#" class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Rewards</a>
+                <a href="#" class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Properti</a>
             </li>
             <li class="group">
-                <a href="#" class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Stories</a>
+                <a href="#" class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Panduan &
+                    Artikel</a>
             </li>
         </ul>
+
         @guest
             <div class="flex items-center gap-3">
-                <a href="{{ route('login') }}"
-                    class="group rounded-xl border border-tedja-black py-[14px] px-5 hover:bg-tedja-black flex items-center transition-all duration-300">
-                    <span class="font-semibold group-hover:text-white transition-all duration-300">Sign In</span>
+                {{-- Tombol Masuk --}}
+                <a href="{{ route('login') }}" class="inline-flex items-center justify-center
+                    rounded-xl border border-[#123B5D]
+                    bg-white px-5 py-[14px]
+                    text-sm font-semibold text-[#123B5D]
+                    hover:bg-[#123B5D] hover:text-white
+                    transition-all duration-300">
+                    Masuk
                 </a>
-                <a href="{{ route('register') }}"
-                    class="group rounded-xl border border-tedja-black py-[14px] px-5 hover:bg-tedja-black flex items-center transition-all duration-300">
-                    <span class="font-semibold group-hover:text-white transition-all duration-300">Sign Up</span>
+
+                {{-- Tombol Daftar --}}
+                <a href="{{ route('register') }}" class="inline-flex items-center justify-center
+                    rounded-xl bg-[#16A078]
+                    px-5 py-[14px]
+                    text-sm font-semibold text-white
+                    hover:bg-[#128565]
+                    transition-all duration-300">
+                    Daftar
                 </a>
             </div>
         @endguest
+
 
         @auth
             <button id="Profile" class="relative">

@@ -67,6 +67,11 @@ class FrontController extends Controller
         }
         return view('customer.mortagages.success_request', compact('intereset'));
     }
+
+    public function pricing()
+    {
+        return view('front.pricing');
+    }
     
 }
 

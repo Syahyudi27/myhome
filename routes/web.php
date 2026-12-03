@@ -10,6 +10,7 @@ Route::get('/', [FrontController::class, 'index'])->name('front.index');
 Route::get('/search', [FrontController::class, 'search'])->name('front.search');
 Route::get('/category/{category:slug}', [FrontController::class, 'category'])->name('front.category');
 Route::get('/details/{house:slug}', [FrontController::class, 'details'])->name('front.details');
+Route::get('/pricing',[FrontController::class,'pricing'])->name('front.pricing');
 
 
 Route::match(['get', 'post'], '/mortgage/interest/payment/midtrans/notification', 

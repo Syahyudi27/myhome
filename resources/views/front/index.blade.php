@@ -37,7 +37,7 @@
                 <!-- CTA Buttons & Value Highlights -->
                 <div class="flex items-center gap-6 pt-2">
                     <a href="#Popular-Categories"
-                        class="rounded-full py-[14px] px-7 bg-tedja-blue2 hover:opacity-90 text-white font-semibold text-sm transition-all duration-300 shadow-lg">
+                        class="rounded-full py-[14px] px-7 bg-[#16A078] hover:opacity-90 text-white font-semibold text-sm transition-all duration-300 shadow-lg">
                         Eksplorasi Kategori
                     </a>
                     <div class="flex items-center gap-6 pl-6 border-l border-white/25 text-white">
@@ -107,7 +107,7 @@
                 </label>
             </div>
 
-            <button type="submit" class="group rounded-xl border py-[14px] px-5 flex items-center bg-tedja-blue2 mt-auto">
+            <button type="submit" class="group rounded-xl border py-[14px] px-5 flex items-center bg-[#16A078] mt-auto">
                 <span class="font-semibold text-nowrap text-white">Cari Unit</span>
             </button>
         </form>
