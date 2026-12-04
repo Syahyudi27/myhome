@@ -13,8 +13,8 @@
         <main class="grid grid-cols-3 w-full max-w-[1280px] px-[75px] gap-[30px] mx-auto my-[50px]">
         @forelse($category->house as $house)   
         <a href="{{ route('front.details', $house->slug) }}" class="card">
-                <div class="flex flex-col rounded-[30px] ring-1 ring-tedja-border p-[10px] pb-5 gap-3 bg-white hover:ring-2 hover:ring-tedja-blue transition-all duration-300">
-                    <div class="thumbnail-container relative w-full h-[240px] rounded-[30px] overflow-hidden">
+                <div class="flex flex-col rounded-xl ring-1 ring-tedja-border p-[10px] pb-5 gap-3 bg-white hover:ring-2 hover:ring-tedja-blue transition-all duration-300">
+                    <div class="thumbnail-container relative w-full h-[240px] rounded-xl overflow-hidden">
                         <img src="{{ Storage::disk('public')->url($category->photo) }}" class="w-full h-full object-cover" alt="thumbnail">
                         <button class="absolute top-5 right-5">
                             <img src="{{ asset('assets/images/icons/heart-white-fill.svg') }}" class="size-[50px] flex shrink-0" alt="icon whishlist">

@@ -72,6 +72,12 @@ class FrontController extends Controller
     {
         return view('front.pricing');
     }
+
+    
+    public function simulasi()
+    {
+        return view('front.simulation');
+    }
     
 }
 

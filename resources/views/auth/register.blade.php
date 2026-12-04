@@ -1,5 +1,5 @@
     @extends('layouts.master')
-    @section('title', 'Sign In - Homi')
+    @section('title', 'Daftar - Arunika')
 
     @section('content')
         <!-- Navigation Bar -->
@@ -68,7 +68,7 @@
                             <p class="font-semibold">Daftar dengan aman dan mulai perjalanan properti Anda bersama Hunivora.</p>
                         </div>
                         <hr class="border-[#F2F2F4]">
-                        <button type="submit" class="rounded-xl py-[14px] px-5 bg-[#16A078] w-full text-white text-center font-semibold">Buat Akun Sekarang</button>
+                        <button type="submit" class="rounded-xl py-[14px] bg-[#16A078] text-white px-5 w-full text-center font-semibold">Buat Akun Sekarang</button>
                     </div>
                 </form>
                 <div class="relative flex w-full max-w-[640px]">
