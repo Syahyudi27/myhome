@@ -31,7 +31,7 @@ class AgentPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Blue
             ])
-            ->Resources([
+            ->resources([
                 HouseResource::class,
             ])
             ->discoverResources(in: app_path('Filament/Agent/Resources'), for: 'App\Filament\Agent\Resources')

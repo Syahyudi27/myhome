@@ -30,7 +30,7 @@ class FrontController extends Controller
         return view('front.index', $data);
     }
 
-     public function search(Request $request)
+    public function search(Request $request)
     {
         $data = $this->houseService->searchHouses($request->all());
         return view('front.search', $data);
@@ -45,6 +45,7 @@ class FrontController extends Controller
     public function details(House $house)
     {
         $houseDetails = $this->houseService->getHouseDetails($house);
+        $house->increment('views');
         return view('front.details', compact('houseDetails'));
     }
 
@@ -63,7 +64,7 @@ class FrontController extends Controller
     {
         $interest = $this->mortgageService->getInterestFromSession();
         if (!$interest) {
-            return redirect()->route('front.index')->with('error','Invalid request, Please Try Again.');
+            return redirect()->route('front.index')->with('error', 'Invalid request, Please Try Again.');
         }
         return view('customer.mortagages.success_request', compact('intereset'));
     }
@@ -73,12 +74,21 @@ class FrontController extends Controller
         return view('front.pricing');
     }
 
-    
+
     public function simulasi()
     {
         return view('front.simulation');
     }
-    
+
+    public function show($slug)
+    {
+        $house = House::where('slug', $slug)->firstOrFail();
+
+        $house->increment('views');
+
+        return view('front.details', compact('house'));
+    }
+
 }
 
 

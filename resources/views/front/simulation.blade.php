@@ -24,9 +24,9 @@
                     <label for="hargaProperti" class="block text-sm font-semibold text-gray-700 mb-1.5">
                         Harga Properti (Rp)
                     </label>
-                    <input type="text" inputmode="numeric" id="hargaProperti" value="1.400.000.000" required
+                    <input type="text" inputmode="numeric" id="hargaProperti" required
                         class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-gray-800 font-medium"
-                        placeholder="">
+                        placeholder="Masukan Harga Properti">
                 </div>
 
                 <!-- Input Uang Muka (DP) -->
@@ -62,7 +62,7 @@
                         <label for="tenor" class="block text-sm font-semibold text-gray-700 mb-1.5">
                             Jangka Waktu (Tahun)
                         </label>
-                        <input type="number" id="tenor" value="15" min="1" max="30" required
+                        <input type="number" id="tenor" min="1" max="30" required
                             class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-gray-800 font-medium">
                         <p class="text-xs text-gray-400 mt-1.5">Maksimal 25 – 30 tahun</p>
                     </div>

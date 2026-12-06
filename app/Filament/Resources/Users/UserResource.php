@@ -33,29 +33,28 @@ class UserResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema
-    ->components([
-        TextInput::make('name')
-            ->required(),
-        TextInput::make('phone')
-            ->required(),
-        TextInput::make('email')
-            ->required(),
-        TextInput::make('password')
-            ->password()
-            ->revealable()
-            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
-            ->dehydrated(fn (?string $state): bool => filled($state))
-            ->required(fn (string $operation): bool => $operation === 'create'),
-        Select::make('Role')
-            ->label('Role User')
-            ->options(Role::pluck('name', 'name'))
-            ->required(),
-        FileUpload::make('photo')
-            ->required()
-            ->image()
-            ->maxSize(2048)
-            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
-    ]);
+            ->components([
+                TextInput::make('name')
+                    ->required(),
+                TextInput::make('phone')
+                    ->required(),
+                TextInput::make('email')
+                    ->required(),
+                TextInput::make('password')
+                    ->password()
+                    ->revealable()
+                    ->dehydrated(fn(?string $state): bool => filled($state))
+                    ->required(fn(string $operation): bool => $operation === 'create'),
+                Select::make('role')
+                    ->label('Role User')
+                    ->options(Role::query()->pluck('name', 'name'))
+                    ->required(),
+                FileUpload::make('photo')
+                    ->required()
+                    ->image()
+                    ->maxSize(2048)
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
+            ]);
     }
 
     public static function table(Table $table): Table

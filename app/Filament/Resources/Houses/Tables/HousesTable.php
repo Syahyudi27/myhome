@@ -26,6 +26,10 @@ class HousesTable
 
                 TextColumn::make('category.name'),
                 TextColumn::make('city.name'),
+                TextColumn::make('views')
+                    ->label('Dilihat')
+                    ->numeric(),
+
             ])
             ->filters([
                 TrashedFilter::make(),

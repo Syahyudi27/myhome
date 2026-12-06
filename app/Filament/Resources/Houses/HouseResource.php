@@ -23,6 +23,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use UnitEnum;
 
@@ -56,20 +57,23 @@ class HouseResource extends Resource
                         Tab::make('Informasi Utama')
                             ->icon('heroicon-o-information-circle')
                             ->schema([
-                                Hidden::make('user_id')
-                                    ->default(fn () => auth()->id()), // [DIUBAH] Set default ID user yang login
-
                                 FileUpload::make('thumbnail')
                                     ->label('Thumbnail')
                                     ->helperText('Contoh: Gunakan foto tampak depan rumah (facade) dengan pencahayaan terang/pagi hari. Hindari foto blur atau foto ruangan dalam.')
                                     ->image() // [BARU] Pastikan hanya menerima file gambar
                                     ->visibility('public')
                                     ->directory('houses/thumbnail')
-                                    ->imageResizeMode('cover') // [BARU] Kompresi & resize otomatis
-                                    ->imageResizeTargetWidth('1280') // [BARU]
-                                    ->optimize('webp') // [BARU] Ubah ke WebP agar ringan
                                     ->required()
                                     ->columnSpanFull(),
+
+                                TextInput::make('contact_name')
+                                    ->label('Nama Kontak')
+                                    ->default(Auth::user()->name)
+                                    ->readOnly(),
+                                TextInput::make('contact_phone')
+                                    ->label('Nomor Handphone')
+                                    ->default(Auth::user()->phone)
+                                    ->readOnly(),
 
                                 Select::make('category_id')
                                     ->label('Kategori Properti')
@@ -199,9 +203,6 @@ class HouseResource extends Resource
                                             ->label('Foto Galeri')
                                             ->image()
                                             ->directory('houses/photos')
-                                            ->imageResizeMode('cover') // [BARU]
-                                            ->imageResizeTargetWidth('1280') // [BARU]
-                                            ->optimize('webp') // [BARU]
                                             ->required(),
                                     ])
                                     ->grid(2)

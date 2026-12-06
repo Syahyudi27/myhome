@@ -14,8 +14,6 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 
 class User extends Authenticatable implements FilamentUser
 {
@@ -24,7 +22,12 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->hasRole('admin');
+        return match ($panel->getId()) {
+        'admin' => $this->hasRole('admin'),
+        'agent' => $this->hasRole('agent'),
+        'customer' => $this->hasRole('customer'),
+        default => false,
+    };
     }
 
 
@@ -34,6 +37,7 @@ class User extends Authenticatable implements FilamentUser
         'password',
         'phone',
         'photo',
+        'role',
     ];
 
     public function creditTransactions()

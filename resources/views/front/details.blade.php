@@ -5,7 +5,7 @@
     <x-nav-home />
 
     <div class="mt-[164px] flex flex-col gap-4 text-center items-center">
-        <h1 class="font-bold text-4xl leading-[54px]">
+        <h1 class="font-bold text-4xl max-w-4xl leading-[54px]">
             {{ $houseDetails->name }}
         </h1>
         <div class="flex items-center justify-center gap-5">
