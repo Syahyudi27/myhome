@@ -91,6 +91,7 @@ class HouseResource extends Resource
                                     ->label('Nama Properti')
                                     ->placeholder('Contoh: Rumah Minimalis Modern Cluster A')
                                     ->required()
+                                    ->maxLength(80)
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
 

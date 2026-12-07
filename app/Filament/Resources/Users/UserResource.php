@@ -30,30 +30,69 @@ class UserResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Management';
 
+
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->required(),
-                TextInput::make('phone')
-                    ->required(),
-                TextInput::make('email')
-                    ->required(),
-                TextInput::make('password')
-                    ->password()
-                    ->revealable()
-                    ->dehydrated(fn(?string $state): bool => filled($state))
-                    ->required(fn(string $operation): bool => $operation === 'create'),
-                Select::make('role')
-                    ->label('Role User')
-                    ->options(Role::query()->pluck('name', 'name'))
-                    ->required(),
-                FileUpload::make('photo')
+                    ->label('Nama Lengkap')
                     ->required()
+                    ->maxLength(100)
+                    ->validationMessages([
+                        'required' => 'Nama wajib diisi.',
+                        'max' => 'Nama maksimal 100 karakter.',
+                    ]),
+
+                TextInput::make('phone')
+                    ->label('Nomor HP')
+                    ->tel()
+                    ->required()
+                    ->regex('/^[0-9]{10,15}$/')
+                    ->validationMessages([
+                        'required' => 'Nomor HP wajib diisi.',
+                        'regex' => 'Nomor HP harus terdiri dari 10–15 angka.',
+                    ]),
+
+                TextInput::make('email')
+                    ->label('Alamat Email')
+                    ->email()
+                    ->required()
+                    ->maxLength(255)
+                    ->unique(ignoreRecord: true)
+                    ->validationMessages([
+                        'required' => 'Email wajib diisi.',
+                        'email' => 'Format email tidak valid.',
+                        'unique' => 'Email sudah terdaftar.',
+                    ]),
+
+                TextInput::make('password')
+                    ->label('Kata Sandi')
+                    ->password()
+                    ->required(fn(string $operation): bool => $operation === 'create')
+                    ->minLength(8)
+                    ->maxLength(255)
+                    ->dehydrated(fn($state) => filled($state))
+                    ->validationMessages([
+                        'required' => 'Kata sandi wajib diisi.',
+                        'min' => 'Kata sandi minimal 8 karakter.',
+                    ]),
+
+                Select::make('role')
+                    ->label('Peran Pengguna')
+                    ->options(Role::query()->pluck('name', 'name'))
+                    ->required()
+                    ->native(false),
+
+                FileUpload::make('photo')
+                    ->label('Foto Profil')
                     ->image()
                     ->maxSize(2048)
-                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
+                    ->acceptedFileTypes([
+                        'image/jpeg',
+                        'image/png',
+                        'image/webp',
+                    ]),
             ]);
     }
 

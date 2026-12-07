@@ -13,7 +13,13 @@ class ListHouses extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+           ->label('Tambah Properti')
+           ->icon('heroicon-o-plus')
+           ->color('success')
+           ->extraAttributes([
+                    'class' => '!text-white', // Memaksa warna teks menjadi putih
+                ]),
         ];
     }
 }
