@@ -12,6 +12,9 @@ Route::get('/category/{category:slug}', [FrontController::class, 'category'])->n
 Route::get('/details/{house:slug}', [FrontController::class, 'details'])->name('front.details');
 Route::get('/pricing',[FrontController::class,'pricing'])->name('front.pricing');
 Route::get('/simulasi', [FrontController::class,'simulasi'])->name('front.simulation');
+Route::get('/property', function () {
+    return view('front.property');
+})->name('front.property');
 
 
 Route::match(['get', 'post'], '/mortgage/interest/payment/midtrans/notification', 

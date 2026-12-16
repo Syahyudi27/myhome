@@ -11,7 +11,11 @@
                     class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Beranda</a>
             </li>
             <li class="group">
-                <a href="#" class="hover:font-bold group-[.active]:font-bold transition-all duration-300">Properti</a>
+                <a href="{{ route('front.property') }}"
+                    class="hover:font-bold group-[.active]:font-bold transition-all duration-300">
+                    Properti
+                </a>
+            </li>
             </li>
             <li class="group">
                 <a href="{{ route('front.simulation') }}"
@@ -31,21 +35,21 @@
             <div class="flex items-center gap-3">
                 {{-- Tombol Masuk --}}
                 <a href="{{ route('login') }}" class="inline-flex items-center justify-center
-                        rounded-xl border border-[#123B5D]
-                        bg-white px-5 py-[14px]
-                        text-sm font-semibold text-[#123B5D]
-                        hover:bg-[#123B5D] hover:text-white
-                        transition-all duration-300">
+                            rounded-xl border border-[#123B5D]
+                            bg-white px-5 py-[14px]
+                            text-sm font-semibold text-[#123B5D]
+                            hover:bg-[#123B5D] hover:text-white
+                            transition-all duration-300">
                     Masuk
                 </a>
 
                 {{-- Tombol Daftar --}}
                 <a href="{{ route('register') }}" class="inline-flex items-center justify-center
-                        rounded-xl bg-[#16A078]
-                        px-5 py-[14px]
-                        text-sm font-semibold text-white
-                        hover:bg-[#128565]
-                        transition-all duration-300">
+                            rounded-xl bg-[#16A078]
+                            px-5 py-[14px]
+                            text-sm font-semibold text-white
+                            hover:bg-[#128565]
+                            transition-all duration-300">
                     Daftar
                 </a>
             </div>
