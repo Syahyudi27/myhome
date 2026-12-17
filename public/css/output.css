@@ -1296,6 +1296,11 @@ video {
   background-color: rgb(99 102 241 / var(--tw-bg-opacity, 1));
 }
 
+.bg-yudi-green {
+  --tw-bg-opacity: 1;
+  background-color: rgb(22 160 120) / var(--tw-bg-opacity, 1)
+}
+
 .bg-\[linear-gradient\(180deg\2c rgba\(250\2c 250\2c 250\2c 0\)_0\%\2c \#FAFAFA_100\%\)\] {
   background-image: linear-gradient(180deg,rgba(250,250,250,0) 0%,#FAFAFA 100%);
 }
