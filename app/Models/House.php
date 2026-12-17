@@ -33,6 +33,8 @@ class House extends Model
         'longitude',
         'about',
         'status',
+        'contact_name',
+        'contact_phone',
     ];
 
     public function Agent()

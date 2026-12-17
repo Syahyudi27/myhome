@@ -47,7 +47,7 @@ class HouseService
 
     public function getHouseDetails(House $house)
     {
-        $house->load(['photos', 'facilities', 'facilities.facility']);
+        $house->load(['photos', 'facilities', 'facilities.facility', 'listing_type']);
         return $house;
     }
 }

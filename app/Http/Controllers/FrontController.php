@@ -89,6 +89,8 @@ class FrontController extends Controller
         return view('front.details', compact('house'));
     }
 
+    
+
 }
 
 
