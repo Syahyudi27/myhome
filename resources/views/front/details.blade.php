@@ -3,25 +3,45 @@
 @section('content')
     <!-- Navigation Bar -->
     <x-nav-home />
-
-    <div class="mt-[164px] flex flex-col gap-4 text-center items-center">
-        <h1 class="font-bold text-4xl max-w-4xl leading-[54px]">
-            {{ $houseDetails->name }}
-        </h1>
-        <div class="flex items-center justify-center gap-5">
-            <div class="flex items-center gap-[6px]">
-                <img src="{{ asset('assets/images/icons/location.svg') }}" class="size-6 flex shrink-0" alt="location icon">
-                <p class="font-semibold">
-                    {{ $houseDetails->city?->name ?? 'Lokasi tidak tersedia' }}
-                </p>
+    <div class="mt-[120px] px-5">
+    <div class="mx-auto flex w-full max-w-[1130px] flex-col gap-6">
+        {{-- Breadcrumb sejajar kiri dengan logo (px-2 menyesuaikan p-2 pada navbar) --}}
+        <section class="self-start px-2">
+            <div class="flex flex-wrap gap-2 text-sm text-gray-400">
+                <a href="{{ route('front.index') }}" class="hover:text-[#128565] transition">
+                    Beranda
+                </a>
+                <span>/</span>
+                <a href="{{ route('front.property') }}" class="hover:text-[#128565] transition">
+                    Properti
+                </a>
+                <span>/</span>
+                <span class="text-gray-700 font-medium">
+                    Detail Properti
+                </span>
             </div>
-            <div class="flex items-center gap-[6px]">
-                <img src="{{ asset('assets/images/icons/security-user.svg') }}" class="size-6 flex shrink-0"
-                    alt="certified icon">
-                <p class="font-semibold">Certified Developer</p>
+        </section>
+
+        {{-- Judul & info tetap di tengah --}}
+        <div class="flex flex-col items-center gap-4 text-center">
+            <h1 class="max-w-4xl text-4xl font-bold leading-[54px]">
+                {{ $houseDetails->name }}
+            </h1>
+            <div class="flex items-center justify-center gap-5">
+                <div class="flex items-center gap-[6px]">
+                    <img src="{{ asset('assets/images/icons/location.svg') }}" class="size-6 flex shrink-0" alt="location icon">
+                    <p class="font-semibold">
+                        {{ $houseDetails->city?->name ?? 'Lokasi tidak tersedia' }}
+                    </p>
+                </div>
+                <div class="flex items-center gap-[6px]">
+                    <img src="{{ asset('assets/images/icons/security-user.svg') }}" class="size-6 flex shrink-0" alt="certified icon">
+                    <p class="font-semibold">Certified Developer</p>
+                </div>
             </div>
         </div>
     </div>
+</div>
 
     <section id="Gallery" class="flex gap-5 w-full max-w-[1280px] h-[450px] px-[75px] mt-[50px] mx-auto">
         <button type="button" data-image="{{ Storage::url($houseDetails->thumbnail) }}"
