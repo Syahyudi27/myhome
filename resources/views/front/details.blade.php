@@ -133,7 +133,7 @@
         <div class="flex flex-col gap-[30px] w-full">
             <div id="About" class="flex flex-col gap-[14px]">
                 <h2 class="font-semibold text-[22px] leading-[33px]">About Project</h2>
-                <p class="leading-8">{{ $houseDetails->about }}</p>
+                <p class="leading-8">{!! str($houseDetails->about)->sanitizeHtml() !!}</p>
             </div>
             <div id="Nearby-Facilities" class="flex flex-col gap-[14px]">
                 <h2 class="font-semibold text-[22px] leading-[33px]">Nearby Facilities</h2>

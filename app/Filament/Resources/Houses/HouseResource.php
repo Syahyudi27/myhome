@@ -10,8 +10,9 @@ use App\Models\House;
 use BackedEnum;
 use Filament\Facades\Filament; // [BARU]
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\RichEditor\ToolbarButtonGroup;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -20,6 +21,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\RawJs;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -93,7 +95,7 @@ class HouseResource extends Resource
                                     ->required()
                                     ->maxLength(80)
                                     ->live(onBlur: true)
-                                    ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
 
                                 TextInput::make('slug')
                                     ->label('Slug URL')
@@ -104,8 +106,12 @@ class HouseResource extends Resource
 
                                 TextInput::make('price')
                                     ->label('Harga Properti')
-                                    ->numeric()
                                     ->prefix('Rp')
+                                    ->mask(RawJs::make(<<<'JS'
+                                        $money($input, ',', '.', 0)
+                                        JS))
+                                    ->stripCharacters('.')
+                                    ->numeric()
                                     ->required(),
                             ])->columns(2),
 
@@ -211,9 +217,15 @@ class HouseResource extends Resource
                                     ->addActionLabel('Tambah Foto Lainnya')
                                     ->columnSpanFull(),
 
-                                Textarea::make('about')
+                                RichEditor::make('about')
                                     ->label('Deskripsi Properti')
-                                    ->rows(5)
+                                    ->toolbarButtons([
+                                        ['bold', 'italic', 'underline', 'strike', 'link'],
+                                        [ToolbarButtonGroup::make('Paragraph', ['paragraph', 'h1', 'h2', 'h3'])->textualButtons()],
+                                        [ToolbarButtonGroup::make('Alignment', ['alignStart', 'alignCenter', 'alignEnd', 'alignJustify'])],
+                                        ['blockquote', 'codeBlock', 'bulletList', 'orderedList'],
+                                        ['undo', 'redo'],
+                                    ])
                                     ->columnSpanFull(),
 
                                 Select::make('status')
