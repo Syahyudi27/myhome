@@ -19,7 +19,8 @@
         <div class="relative z-10 flex flex-col w-full max-w-[1280px] px-[75px] mx-auto mt-[165px]">
             <div class="flex flex-col max-w-[600px] gap-5">
                 <!-- Badge Highlight -->
-                <div class="inline-flex items-center gap-2.5 w-fit px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold">
+                <div
+                    class="inline-flex items-center gap-2.5 w-fit px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold">
                     <span class="size-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>Platform Properti Terverifikasi & Terpercaya</span>
                 </div>
@@ -30,7 +31,8 @@
                         Temukan Hunian Nyaman untuk Masa Depan Keluarga.
                     </h1>
                     <p class="text-base leading-7 text-white/90">
-                        Jelajahi pilihan rumah modern, klaster strategis, dan properti siap huni dengan proses transaksi aman serta transparan.
+                        Jelajahi pilihan rumah modern, klaster strategis, dan properti siap huni dengan proses transaksi
+                        aman serta transparan.
                     </p>
                 </div>
 
@@ -114,25 +116,30 @@
     </header>
 
     <!-- Popular Categories -->
-    <!-- Popular Categories -->
     <section id="Popular-Categories" class="flex flex-col w-full mt-[110px] gap-[30px]">
         <div class="flex flex-col w-full max-w-[1280px] px-[75px] mx-auto">
             <div class="flex items-center justify-between">
                 <div class="flex flex-col gap-1">
-                    <h2 class="font-bold text-[26px] leading-10">Popular Categories</h2>
+                    <h2 class="font-bold text-[26px] leading-10">Kategori Populer</h2>
                     <p class="text-tedja-secondary">Temukan properti komersial maupun hunian sesuai kebutuhanmu</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <!-- Tombol Navigasi Swiper -->
-                    <button type="button" class="swiper-prev size-12 rounded-full border border-tedja-border bg-white hover:border-tedja-black flex items-center justify-center transition-all cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    <button type="button"
+                        class="swiper-prev size-12 rounded-full border border-tedja-border bg-white hover:border-tedja-black flex items-center justify-center transition-all cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
                     </button>
-                    <button type="button" class="swiper-next size-12 rounded-full border border-tedja-border bg-white hover:border-tedja-black flex items-center justify-center transition-all cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <button type="button"
+                        class="swiper-next size-12 rounded-full border border-tedja-border bg-white hover:border-tedja-black flex items-center justify-center transition-all cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
                     </button>
                     <a href="#"
                         class="group rounded-full border border-tedja-black py-[14px] px-6 hover:bg-tedja-black flex items-center transition-all duration-300 ml-2">
-                        <span class="font-semibold group-hover:text-white transition-all duration-300">Explore All</span>
+                        <span class="font-semibold group-hover:text-white transition-all duration-300">Lihat Semua </span>
                     </a>
                 </div>
             </div>
@@ -148,7 +155,8 @@
                                 <div class="flex flex-col gap-4">
                                     <div class="flex w-full h-[220px] overflow-hidden rounded-[24px]">
                                         <img src="{{ Storage::disk('public')->url($category->photo) }}"
-                                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="{{ $category->name }}">
+                                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                            alt="{{ $category->name }}">
                                     </div>
                                     <h3 class="font-bold text-lg px-[10px] leading-snug">{{ $category->name }}</h3>
                                 </div>
@@ -169,7 +177,7 @@
         </div>
     </section>
 
-    <!-- Testimonials -->
+    {{-- <!-- Testimonials -->
     <section id="Testimonials" class="flex flex-col w-full max-w-[1280px] px-[135px] gap-[31px] mx-auto my-[70px]">
         <div class="flex flex-col gap-1 text-center">
             <h2 class="font-bold text-[26px] leading-10">Happy Families</h2>
@@ -188,9 +196,9 @@
                         <div
                             class="testimonial-card flex flex-col w-full rounded-[30px] border border-tedja-border bg-white p-4 gap-[14px]">
                             <div class="flex">
-                                @for ($i = 0; $i < 5; $i++)
-                                    <img src="{{ asset('assets/images/icons/Star 1.svg') }}" class="flex shrink-0" alt="star">
-                                @endfor
+                                @for ($i = 0; $i < 5; $i++) <img src="{{ asset('assets/images/icons/Star 1.svg') }}"
+                                    class="flex shrink-0" alt="star">
+                                    @endfor
                             </div>
                             <p class="font-semibold leading-[28px]">Awalnya takut dibawa kabur duitnya lalu dicoba kok malah
                                 puas banget pokoknya mas</p>
@@ -209,8 +217,21 @@
                 </div>
             </div>
         </div>
+    </section> --}}
+
+    {{-- Artikel --}}
+    <section class="flex flex-col w-full max-w-[227px] gap-2 h-[84px]">
+        @foreach ($articles as $article)
+            <div>
+                <h2>{{ $article->title }}</h2>
+            </div>
+        @endforeach
     </section>
-<x-footer />
+
+    
+
+    
+    <x-footer />
 @endsection
 
 @push('after-styles')
